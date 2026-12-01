@@ -3152,6 +3152,105 @@
         }
       }
     },
+    "/api/v1/Contrato/servicios/{contratoDetalleId}/recaudacion": {
+      "get": {
+        "tags": [
+          "Contrato"
+        ],
+        "summary": "Indica si el servicio entra al archivo de recaudación. Nace en falso.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContratoRecaudacionEstadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContratoRecaudacionEstadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContratoRecaudacionEstadoDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Contrato"
+        ],
+        "summary": "Enciende o apaga el servicio en el archivo de recaudación.\r\nNo se enciende si alguna factura de ese servicio se pagó en efectivo.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContratoRecaudacionUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContratoRecaudacionUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContratoRecaudacionUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContratoRecaudacionEstadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContratoRecaudacionEstadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContratoRecaudacionEstadoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Contrato/{id}/fisico": {
       "delete": {
         "tags": [
@@ -8497,6 +8596,71 @@
         }
       }
     },
+    "/api/v1/RecaudacionArchivo": {
+      "post": {
+        "tags": [
+          "RecaudacionArchivo"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "RecaudacionArchivo"
+        ],
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "cantidad",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/RecaudacionArchivo/{id}/descarga": {
+      "get": {
+        "tags": [
+          "RecaudacionArchivo"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/v1/Secuencia/crear-secuencia-ip": {
       "post": {
         "tags": [
@@ -10702,6 +10866,272 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WisphubTeccialFacturaDetalleDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/tickets/descargar": {
+      "post": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "summary": "Baja los tickets de un rango de fecha de creacion. El estado es opcional. El rango es obligatorio.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WisphubTeccialDescargarTicketsDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WisphubTeccialDescargarTicketsDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WisphubTeccialDescargarTicketsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/tickets/enriquecer": {
+      "post": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "summary": "Pide el detalle de los tickets ya descargados que todavia no lo tienen. Se puede repetir.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/tickets": {
+      "get": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "parameters": [
+          {
+            "name": "Termino",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Estado",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Tamano",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialTicketDtoWisphubTeccialListadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialTicketDtoWisphubTeccialListadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialTicketDtoWisphubTeccialListadoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/tickets/{id}": {
+      "get": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialTicketDetalleDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialTicketDetalleDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialTicketDetalleDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/planes/descargar": {
+      "post": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "summary": "Baja los planes de internet y el detalle de precio y colas. No lleva filtros.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/planes/enriquecer": {
+      "post": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "summary": "Vuelve a pedir el detalle de los planes que quedaron sin precio o sin colas. Se puede repetir.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/planes": {
+      "get": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "parameters": [
+          {
+            "name": "Termino",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Tamano",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialPlanDtoWisphubTeccialListadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialPlanDtoWisphubTeccialListadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialPlanDtoWisphubTeccialListadoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wisphub-teccial/planes/{id}": {
+      "get": {
+        "tags": [
+          "WisphubTeccial"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialPlanDetalleDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialPlanDetalleDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WisphubTeccialPlanDetalleDto"
                 }
               }
             }
@@ -12983,6 +13413,28 @@
           "abonadoIdentificacion": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContratoRecaudacionEstadoDto": {
+        "type": "object",
+        "properties": {
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "incluirRecaudacion": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContratoRecaudacionUpdateDto": {
+        "type": "object",
+        "properties": {
+          "incluirRecaudacion": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -22225,6 +22677,26 @@
         },
         "additionalProperties": false
       },
+      "WisphubTeccialDescargarTicketsDto": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaCreacionInicio": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaCreacionFin": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "WisphubTeccialFacturaDetalleDto": {
         "type": "object",
         "properties": {
@@ -22292,12 +22764,51 @@
             "type": "string",
             "nullable": true
           },
+          "subTotal": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "descuento": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "saldoNuevo": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "totalCobrado": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "referencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "formaPago": {
+            "type": "string",
+            "nullable": true
+          },
+          "zona": {
+            "type": "string",
+            "nullable": true
+          },
+          "cajero": {
+            "type": "string",
+            "nullable": true
+          },
           "downloadedAt": {
             "type": "string",
             "format": "date-time"
           },
           "rawJson": {
             "type": "string",
+            "nullable": true
+          },
+          "articulos": {
             "nullable": true
           }
         },
@@ -22370,6 +22881,42 @@
             "type": "string",
             "nullable": true
           },
+          "subTotal": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "descuento": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "saldoNuevo": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "totalCobrado": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "referencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "formaPago": {
+            "type": "string",
+            "nullable": true
+          },
+          "zona": {
+            "type": "string",
+            "nullable": true
+          },
+          "cajero": {
+            "type": "string",
+            "nullable": true
+          },
           "downloadedAt": {
             "type": "string",
             "format": "date-time"
@@ -22384,6 +22931,139 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WisphubTeccialFacturaDto"
+            },
+            "nullable": true
+          },
+          "totalRegistros": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "paginaActual": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "registrosPorPagina": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WisphubTeccialPlanDetalleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "externalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "precio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "precioTexto": {
+            "type": "string",
+            "nullable": true
+          },
+          "queueTypeBajada": {
+            "type": "string",
+            "nullable": true
+          },
+          "queueTypeSubida": {
+            "type": "string",
+            "nullable": true
+          },
+          "tieneDetalle": {
+            "type": "boolean"
+          },
+          "downloadedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rawJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "rawJsonDetalle": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WisphubTeccialPlanDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "externalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "precio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "precioTexto": {
+            "type": "string",
+            "nullable": true
+          },
+          "queueTypeBajada": {
+            "type": "string",
+            "nullable": true
+          },
+          "queueTypeSubida": {
+            "type": "string",
+            "nullable": true
+          },
+          "tieneDetalle": {
+            "type": "boolean"
+          },
+          "downloadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WisphubTeccialPlanDtoWisphubTeccialListadoDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WisphubTeccialPlanDto"
             },
             "nullable": true
           },
@@ -22434,6 +23114,34 @@
             "nullable": true
           },
           "ciudad": {
+            "type": "string",
+            "nullable": true
+          },
+          "localidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoFacturas": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaInstalacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaCancelacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "planInternet": {
+            "type": "string",
+            "nullable": true
+          },
+          "zona": {
+            "type": "string",
+            "nullable": true
+          },
+          "router": {
             "type": "string",
             "nullable": true
           },
@@ -22510,6 +23218,34 @@
             "type": "string",
             "nullable": true
           },
+          "localidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoFacturas": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaInstalacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaCancelacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "planInternet": {
+            "type": "string",
+            "nullable": true
+          },
+          "zona": {
+            "type": "string",
+            "nullable": true
+          },
+          "router": {
+            "type": "string",
+            "nullable": true
+          },
           "ip": {
             "type": "string",
             "nullable": true
@@ -22534,6 +23270,191 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WisphubTeccialServicioDto"
+            },
+            "nullable": true
+          },
+          "totalRegistros": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "paginaActual": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "registrosPorPagina": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WisphubTeccialTicketDetalleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "externalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoFiltro": {
+            "type": "string",
+            "nullable": true
+          },
+          "asunto": {
+            "type": "string",
+            "nullable": true
+          },
+          "prioridad": {
+            "type": "string",
+            "nullable": true
+          },
+          "departamento": {
+            "type": "string",
+            "nullable": true
+          },
+          "tecnico": {
+            "type": "string",
+            "nullable": true
+          },
+          "creadoPor": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaInicio": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaFin": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "servicioExternalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "cedula": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreCliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "tieneDetalle": {
+            "type": "boolean"
+          },
+          "downloadedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rawJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "rawJsonDetalle": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WisphubTeccialTicketDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "externalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoFiltro": {
+            "type": "string",
+            "nullable": true
+          },
+          "asunto": {
+            "type": "string",
+            "nullable": true
+          },
+          "prioridad": {
+            "type": "string",
+            "nullable": true
+          },
+          "departamento": {
+            "type": "string",
+            "nullable": true
+          },
+          "tecnico": {
+            "type": "string",
+            "nullable": true
+          },
+          "creadoPor": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaInicio": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaFin": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "servicioExternalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "cedula": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreCliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "tieneDetalle": {
+            "type": "boolean"
+          },
+          "downloadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WisphubTeccialTicketDtoWisphubTeccialListadoDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WisphubTeccialTicketDto"
             },
             "nullable": true
           },
@@ -22651,6 +23572,9 @@
     },
     {
       "name": "Recaudacion"
+    },
+    {
+      "name": "RecaudacionArchivo"
     },
     {
       "name": "Secuencia"
