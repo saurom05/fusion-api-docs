@@ -1152,6 +1152,116 @@
         }
       }
     },
+    "/api/v1/Clientes/{contratoDetalleId}/enviar-wisphub": {
+      "post": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Envía el cliente (ContratoDetalle) a Wisphub como alta de servicio, sin query ?instalacion.\r\nLa cuenta Wisphub se resuelve desde EmpresaId del ContratoDetalle.\r\nDevuelve task_id; no actualiza WisphubServiceId (mapeo manual posterior).",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteEnviarWisphubResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Clientes/{contratoDetalleId}/servicio": {
+      "get": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Ficha de servicio de internet para editar (red, plan, estados, ubicación, equipos/TR069).",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteServicioFichaDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Actualiza servicio de internet, contrato detalle, fechas de contrato y dirección de instalación.\r\nPrecioPactado se recalcula desde el plan seleccionado. FechaActivacion se sincroniza en Contrato y ContratoDetalle.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteServicioUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteServicioUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteServicioUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteServicioFichaDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Comprobante": {
       "get": {
         "tags": [
@@ -8117,6 +8227,30 @@
         }
       }
     },
+    "/api/v1/infraestructura/PuntoRed/{id}/interfaces/combo": {
+      "get": {
+        "tags": [
+          "PuntoRed"
+        ],
+        "summary": "Combo de interfaces activas de un punto de red (cascada Nodo → Punto → Interfaz).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/v1/infraestructura/PuntoRed/{id}": {
       "get": {
         "tags": [
@@ -12017,6 +12151,327 @@
           "descripcion": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ClienteEnviarWisphubResponseDto": {
+        "type": "object",
+        "properties": {
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "empresaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cuentaWisphub": {
+            "type": "string",
+            "nullable": true
+          },
+          "taskId": {
+            "type": "string",
+            "nullable": true
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ClienteServicioFichaDto": {
+        "type": "object",
+        "properties": {
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contratoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "servicioInternetDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "direccionInstalacionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ipv4Address": {
+            "type": "string",
+            "nullable": true
+          },
+          "ipv4Mask": {
+            "type": "string",
+            "nullable": true
+          },
+          "ipv6Address": {
+            "type": "string",
+            "nullable": true
+          },
+          "ipv6Prefix": {
+            "type": "string",
+            "nullable": true
+          },
+          "macAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "interfazRedId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "puntoRedId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "interfazLan": {
+            "type": "string",
+            "nullable": true
+          },
+          "isTr069": {
+            "type": "boolean"
+          },
+          "codigoTr069": {
+            "type": "string",
+            "nullable": true
+          },
+          "modeloEquipoWanSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "serieEquipoWanSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "modeloEquipoBridgeSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "serieEquipoBridgeSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "planServicioId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "precioPactado": {
+            "type": "number",
+            "format": "double"
+          },
+          "observacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoCliente": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estadoClienteAdicional": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wisphubServiceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaActivacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaCancelacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaValidezAutorizacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "coordenadas": {
+            "type": "string",
+            "nullable": true
+          },
+          "provinciaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "provinciaDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "cantonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cantonDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "parroquiaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "parroquiaDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "ciudadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ciudadDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodoDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "puntoRedDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "interfazRedDescripcion": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ClienteServicioUpdateDto": {
+        "type": "object",
+        "properties": {
+          "ipv4Address": {
+            "type": "string",
+            "nullable": true
+          },
+          "ipv4Mask": {
+            "type": "string",
+            "nullable": true
+          },
+          "ipv6Address": {
+            "type": "string",
+            "nullable": true
+          },
+          "ipv6Prefix": {
+            "type": "string",
+            "nullable": true
+          },
+          "macAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "interfazRedId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "puntoRedId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "interfazLan": {
+            "type": "string",
+            "nullable": true
+          },
+          "isTr069": {
+            "type": "boolean"
+          },
+          "codigoTr069": {
+            "type": "string",
+            "nullable": true
+          },
+          "modeloEquipoWanSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "serieEquipoWanSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "modeloEquipoBridgeSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "serieEquipoBridgeSnapshot": {
+            "type": "string",
+            "nullable": true
+          },
+          "planServicioId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "observacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoCliente": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estadoClienteAdicional": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wisphubServiceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaActivacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaCancelacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaValidezAutorizacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "coordenadas": {
+            "type": "string",
+            "nullable": true
+          },
+          "provinciaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cantonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "parroquiaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ciudadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodoId": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
