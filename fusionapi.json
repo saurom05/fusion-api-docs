@@ -21600,6 +21600,13 @@
             "type": "integer",
             "format": "int32"
           },
+          "fichaTerminada": {
+            "type": "boolean"
+          },
+          "estadoFicha": {
+            "type": "string",
+            "nullable": true
+          },
           "notaSupervisor": {
             "type": "string",
             "nullable": true
