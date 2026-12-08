@@ -5841,6 +5841,114 @@
         }
       }
     },
+    "/api/v1/NetworkDevice/leases-dinamicos": {
+      "get": {
+        "tags": [
+          "NetworkDevice"
+        ],
+        "summary": "Leases DHCP dinámicos del CCR. Envía uno de: contratoDetalleId, interfazRedId, puntoRedId o nodoId.\r\nSi llegan varios, gana el más específico: contrato, interfaz, punto, nodo.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "nodoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "interfazRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "puntoRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeasesDinamicosDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/NetworkDevice/ips-disponibles": {
+      "get": {
+        "tags": [
+          "NetworkDevice"
+        ],
+        "summary": "IPs disponibles del CCR. Envía uno de: contratoDetalleId, interfazRedId, puntoRedId o nodoId.\r\nSi llegan varios, gana el más específico: contrato, interfaz, punto, nodo.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "nodoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "interfazRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "puntoRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpsDisponiblesDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/NetworkDevice/contratos/{contratoDetalleId}/dhcp": {
       "get": {
         "tags": [
@@ -5872,12 +5980,66 @@
         }
       }
     },
+    "/api/v1/NetworkDevice/dhcp": {
+      "get": {
+        "tags": [
+          "NetworkDevice"
+        ],
+        "summary": "Equipos DHCP del CCR. Envía uno de: contratoDetalleId, interfazRedId, puntoRedId o nodoId.\r\nSi llegan varios, gana el más específico: contrato, interfaz, punto, nodo.\r\nCada fila trae el cliente de Fusion si la MAC o la IP coinciden.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "nodoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "interfazRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "puntoRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DhcpEquiposDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/NetworkDevice/contratos/{contratoDetalleId}/crear-lease": {
       "post": {
         "tags": [
           "NetworkDevice"
         ],
-        "summary": "Crea el lease del cliente en el CCR del contrato. La MAC, la IP y el plan se leen del servicio.",
+        "summary": "Crea el lease del cliente en el CCR del contrato. La MAC, la IP, el plan y el address list se leen del servicio.",
         "parameters": [
           {
             "name": "contratoDetalleId",
@@ -5908,7 +6070,7 @@
         "tags": [
           "NetworkDevice"
         ],
-        "summary": "Activa el cliente en el CCR sacándolo de cuarentena. La MAC, la IP y el plan se leen del servicio.",
+        "summary": "Activa el cliente en el CCR sacándolo de cuarentena. La MAC, la IP, el plan y el address list se leen del servicio.",
         "parameters": [
           {
             "name": "contratoDetalleId",
@@ -11590,6 +11752,31 @@
         },
         "additionalProperties": false
       },
+      "AddressListDisponibleDto": {
+        "type": "object",
+        "properties": {
+          "address_list": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_disponibles": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "primera_ip_sugerida": {
+            "type": "string",
+            "nullable": true
+          },
+          "ips_disponibles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IpDisponibleItemDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AdicionalCreateDto": {
         "type": "object",
         "properties": {
@@ -12237,6 +12424,10 @@
             "type": "string",
             "nullable": true
           },
+          "addressList": {
+            "type": "string",
+            "nullable": true
+          },
           "isTr069": {
             "type": "boolean"
           },
@@ -12388,6 +12579,10 @@
             "nullable": true
           },
           "interfazLan": {
+            "type": "string",
+            "nullable": true
+          },
+          "addressList": {
             "type": "string",
             "nullable": true
           },
@@ -18428,6 +18623,65 @@
           },
           "nombre": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "IpDisponibleItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "ip": {
+            "type": "string",
+            "nullable": true
+          },
+          "comentario": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "IpsDisponiblesDto": {
+        "type": "object",
+        "properties": {
+          "equipoLocalId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "equipoExternoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "origen": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "equipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "ispId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalListas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "addressLists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddressListDisponibleDto"
+            },
             "nullable": true
           }
         },
