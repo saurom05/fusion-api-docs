@@ -1419,7 +1419,23 @@
         "description": "Consulta la información del apartado de contratos de la aplicación.\r\n\r\nPara realizar peticiones a este recurso es **necesario el permiso \"Lista de Contratos\"**.\r\n\r\nEl resultado se devuelve con paginación basada en el filtro enviado.",
         "parameters": [
           {
+            "name": "ComprobanteId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
             "name": "ContratoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ContratoDetalleId",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -1435,10 +1451,171 @@
             }
           },
           {
+            "name": "NumeroContrato",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "Dni",
             "in": "query",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "Nombre",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Email",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Telefono",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Texto",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "NodoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Nodo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PlanId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Plan",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "EstadoComprobante",
+            "in": "query",
+            "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Ninguna</li><li><code>1</code> = PendientePago</li><li><code>2</code> = Pagada</li><li><code>3</code> = Cancelada</li><li><code>4</code> = EnRevision</li><li><code>5</code> = SeTransfirio</li><li><code>6</code> = PagoParcial</li></ul>",
+            "schema": {
+              "$ref": "#/components/schemas/FinanzasEnums"
+            }
+          },
+          {
+            "name": "EstadoCliente",
+            "in": "query",
+            "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Inactivo</li><li><code>1</code> = Activo</li><li><code>2</code> = Suspendido</li><li><code>3</code> = Cancelado</li><li><code>4</code> = Gratis</li></ul>",
+            "schema": {
+              "$ref": "#/components/schemas/EstadoClienteServicio"
+            }
+          },
+          {
+            "name": "IdSistemaFacturacion",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IdSistemaContable",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PeriodoFacturacionId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "FormaPago",
+            "in": "query",
+            "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Ninguno</li><li><code>1</code> = Efectivo</li><li><code>2</code> = Transferencia</li><li><code>3</code> = TarjetaCredito</li><li><code>4</code> = TarjetaDebito</li><li><code>5</code> = Cheque</li><li><code>6</code> = Recaudacion</li><li><code>7</code> = Otro</li><li><code>8</code> = DebitoBancario</li><li><code>9</code> = Promocion</li><li><code>10</code> = ReciboPago</li><li><code>11</code> = SaldoAFavor</li><li><code>12</code> = SuspensionTemporal</li></ul>",
+            "schema": {
+              "$ref": "#/components/schemas/MetodoPagoEnum"
+            }
+          },
+          {
+            "name": "FechaEmisionDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaEmisionHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaVencimientoDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaVencimientoHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaPagoDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaPagoHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
             }
           },
           {
@@ -13335,9 +13512,89 @@
             "type": "string",
             "nullable": true
           },
+          "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "dni": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodo": {
+            "type": "string",
+            "nullable": true
+          },
+          "plan": {
+            "type": "string",
+            "nullable": true
+          },
+          "contratoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "numeroContrato": {
+            "type": "string",
+            "nullable": true
+          },
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estadoCliente": {
+            "$ref": "#/components/schemas/EstadoClienteServicio"
+          },
+          "estadoClienteDescripcion": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "fechaCorte": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxComprobantesAbiertos": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "incluirRecaudacion": {
+            "type": "boolean"
+          },
+          "fechaEmision": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaVencimiento": {
+            "type": "string",
+            "nullable": true
+          },
           "fechaPago": {
             "type": "string",
             "nullable": true
+          },
+          "saldoPendiente": {
+            "type": "number",
+            "format": "double"
+          },
+          "saldoPendienteNuevo": {
+            "type": "number",
+            "format": "double"
+          },
+          "saldoAFavor": {
+            "type": "number",
+            "format": "double"
+          },
+          "descuento": {
+            "type": "number",
+            "format": "double"
           },
           "zona": {
             "type": "string",
@@ -13359,7 +13616,69 @@
             "nullable": true,
             "readOnly": true
           },
+          "estadoComprobanteDescripcion": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "idSistemaFacturacion": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idSistemaContable": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "periodoFacturacionId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "periodoDescripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "reciboPagoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "metodoPago": {
+            "type": "string",
+            "nullable": true
+          },
+          "referenciaTransaccion": {
+            "type": "string",
+            "nullable": true
+          },
+          "referenciaBanco": {
+            "type": "string",
+            "nullable": true
+          },
+          "referenciaRac": {
+            "type": "string",
+            "nullable": true
+          },
+          "montoTotalRecibido": {
+            "type": "number",
+            "format": "double"
+          },
+          "montoAplicadoAFactura": {
+            "type": "number",
+            "format": "double"
+          },
+          "bancoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "banco": {
+            "type": "string",
+            "nullable": true
+          },
+          "imagenComprobante": {
             "type": "string",
             "nullable": true
           },
@@ -15064,6 +15383,13 @@
             "items": {
               "type": "integer",
               "format": "int32"
+            },
+            "nullable": true
+          },
+          "facturas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacturaPromocionDto"
             },
             "nullable": true
           }
@@ -20012,6 +20338,13 @@
             "items": {
               "type": "integer",
               "format": "int32"
+            },
+            "nullable": true
+          },
+          "nodos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodoPromocionDto"
             },
             "nullable": true
           }
