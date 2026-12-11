@@ -997,6 +997,123 @@
             }
           },
           {
+            "name": "SoloPendientesActivacion",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Filtro",
+            "in": "query",
+            "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Todos</li><li><code>1</code> = Activos</li><li><code>2</code> = Inactivos</li></ul>",
+            "schema": {
+              "$ref": "#/components/schemas/FiltroEstado"
+            }
+          },
+          {
+            "name": "EmpresaId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "RegistrosPorPagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "NumeroPagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteVistaInternetDtoPagedResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Clientes/pendientes-activacion": {
+      "get": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Contratos nuevos y renovaciones que todavía esperan la activación del técnico.",
+        "parameters": [
+          {
+            "name": "ContratoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ArrContratoDetalleIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          {
+            "name": "PersonaId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Dni",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TerminoBusqueda",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "WisphubServiceId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SoloPendientesActivacion",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "Filtro",
             "in": "query",
             "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Todos</li><li><code>1</code> = Activos</li><li><code>2</code> = Inactivos</li></ul>",
@@ -1145,6 +1262,37 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ColumnasVistaDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Clientes/contratos/{contratoDetalleId}/activar": {
+      "post": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Publica en Fusion un contrato nuevo o una renovación que estaba pendiente de activación.\r\nNo llama a MikroTik. El contrato anterior de una renovación no se modifica.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivarClienteResultadoDto"
                 }
               }
             }
@@ -11438,6 +11586,31 @@
   },
   "components": {
     "schemas": {
+      "ActivarClienteResultadoDto": {
+        "type": "object",
+        "properties": {
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contratoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "esRenovacionContrato": {
+            "type": "boolean"
+          },
+          "fechaActivacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ActivarCuarentenaResultadoDto": {
         "type": "object",
         "properties": {
@@ -11473,6 +11646,14 @@
             "$ref": "#/components/schemas/CrearLeaseDetalleDto"
           },
           "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "address_list": {
+            "type": "string",
+            "nullable": true
+          },
+          "prefijo_ipv6": {
             "type": "string",
             "nullable": true
           }
@@ -14689,6 +14870,10 @@
           "mangle_detectado": {
             "type": "boolean"
           },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
           "creadas": {
             "type": "array",
             "items": {
@@ -14718,11 +14903,36 @@
         "type": "object",
         "properties": {
           "lease": {
-            "type": "string",
-            "nullable": true
+            "$ref": "#/components/schemas/CrearLeaseLeaseDto"
           },
           "queues": {
             "$ref": "#/components/schemas/CrearLeaseColasDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CrearLeaseLeaseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "mac_address": {
+            "type": "string",
+            "nullable": true
+          },
+          "server": {
+            "type": "string",
+            "nullable": true
+          },
+          "accion": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
