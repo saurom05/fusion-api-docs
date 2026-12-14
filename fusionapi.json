@@ -6274,6 +6274,80 @@
         }
       }
     },
+    "/api/v1/NetworkDevice/equipos/monitoreo/estado": {
+      "get": {
+        "tags": [
+          "NetworkDevice"
+        ],
+        "summary": "Estado de monitoreo de los CCR. equipo_id y nombre_equipo salen de la boca WAN de CISP.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitoreoEstadoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/NetworkDevice/ipv6-prefijo": {
+      "get": {
+        "tags": [
+          "NetworkDevice"
+        ],
+        "summary": "Prefijo IPv6 del cliente. La MAC y el CCR salen del servicio del contratoDetalleId:\r\nel equipo es el que alimenta la boca del servicio, aunque la zona tenga más de un CCR.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "nodoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "interfazRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "puntoRedId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrefijoIpv6Dto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/NetworkDevice/contratos/{contratoDetalleId}/dhcp": {
       "get": {
         "tags": [
@@ -19522,6 +19596,93 @@
         "description": "<p><b>Valores disponibles:</b></p><ul><li><code>1</code> = Cantidad</li><li><code>2</code> = Medida</li><li><code>3</code> = Serie</li></ul>",
         "format": "int32"
       },
+      "MonitoreoEstadoDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_nodos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodos_online": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodos_caidos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonitoreoNodoDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MonitoreoNodoDto": {
+        "type": "object",
+        "properties": {
+          "equipo_id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombre_equipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "ip": {
+            "type": "string",
+            "nullable": true
+          },
+          "isp_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "latencia_ms": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "ultimo_chequeo": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "caido_desde": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "ultimo_error": {
+            "type": "string",
+            "nullable": true
+          },
+          "puerto": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "duracion_caida_segundos": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "MotivosPagoFichaEnum": {
         "enum": [
           0,
@@ -20587,6 +20748,32 @@
           },
           "isActive": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrefijoIpv6Dto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "equipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "mac_address": {
+            "type": "string",
+            "nullable": true
+          },
+          "prefijo_ipv6": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
