@@ -13227,6 +13227,14 @@
           "esRenovacionContrato": {
             "type": "boolean"
           },
+          "tipoContrato": {
+            "$ref": "#/components/schemas/TipoContratoServicio"
+          },
+          "tipoContratoDescripcion": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
           "idContratoDetalle": {
             "type": "integer",
             "format": "int32"
@@ -23665,6 +23673,16 @@
         "type": "integer",
         "description": "<p><b>Valores disponibles:</b></p><ul><li><code>1</code> = Principal</li><li><code>2</code> = Mini</li></ul>",
         "format": "int32"
+      },
+      "TipoContratoServicio": {
+        "enum": [
+          "ContratoNuevo",
+          "Actualizacion",
+          "Renovacion",
+          "ContratoActual"
+        ],
+        "type": "string",
+        "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = ContratoNuevo</li><li><code>1</code> = Actualizacion</li><li><code>2</code> = Renovacion</li><li><code>3</code> = ContratoActual</li></ul>"
       },
       "TipoCredencialAcceso": {
         "enum": [
