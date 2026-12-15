@@ -15845,7 +15845,7 @@
           },
           "cantidad": {
             "maximum": 999999999,
-            "minimum": 1,
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           },
@@ -15945,7 +15945,7 @@
         "properties": {
           "cantidad": {
             "maximum": 999999999,
-            "minimum": 1,
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           },
@@ -17405,6 +17405,10 @@
               "$ref": "#/components/schemas/FichaEquipoDto"
             },
             "nullable": true
+          },
+          "operador": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -17671,6 +17675,14 @@
             },
             "nullable": true
           },
+          "operador": {
+            "type": "string",
+            "nullable": true
+          },
+          "operadorNombre": {
+            "type": "string",
+            "nullable": true
+          },
           "esDevueltoPorBodega": {
             "type": "boolean"
           },
@@ -17758,6 +17770,14 @@
             "type": "string",
             "nullable": true,
             "readOnly": true
+          },
+          "operador": {
+            "type": "string",
+            "nullable": true
+          },
+          "operadorNombre": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -17992,6 +18012,10 @@
             "items": {
               "$ref": "#/components/schemas/FichaEquipoDto"
             },
+            "nullable": true
+          },
+          "operador": {
+            "type": "string",
             "nullable": true
           },
           "id": {
@@ -18254,7 +18278,7 @@
           },
           "cantidad": {
             "maximum": 999999999,
-            "minimum": 1,
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           }
@@ -18900,7 +18924,7 @@
           },
           "cantidad": {
             "maximum": 999999999,
-            "minimum": 1,
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           },
@@ -19026,7 +19050,7 @@
         "properties": {
           "cantidad": {
             "maximum": 999999999,
-            "minimum": 1,
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           },
@@ -22732,6 +22756,14 @@
           },
           "esResponsable": {
             "type": "boolean",
+            "nullable": true
+          },
+          "operador": {
+            "type": "string",
+            "nullable": true
+          },
+          "operadorNombre": {
+            "type": "string",
             "nullable": true
           }
         },
