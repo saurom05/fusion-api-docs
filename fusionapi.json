@@ -7227,6 +7227,22 @@
             }
           },
           {
+            "name": "fechaPagoDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "fechaPagoHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
             "name": "pagina",
             "in": "query",
             "schema": {
