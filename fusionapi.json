@@ -1992,7 +1992,7 @@
         "tags": [
           "Comprobante"
         ],
-        "summary": "Crea los comprobantes del periodo. Sin servicios, toma los que cortan hoy. Con una lista, genera solo esos.\r\nFechaEmision queda en el comprobante; si no se envía, se usa la fecha actual.",
+        "summary": "Servicios que generar dejó fuera, con el motivo. Se filtra por periodo, servicio, fecha de la corrida o texto del motivo.",
         "parameters": [
           {
             "name": "PeriodoFacturacionId",
@@ -2074,11 +2074,61 @@
         }
       }
     },
+    "/api/v1/Comprobante/generar/previsualizar": {
+      "post": {
+        "tags": [
+          "Comprobante"
+        ],
+        "summary": "Calcula los comprobantes del periodo sin guardarlos. Solo incluye servicios activos y suspendidos.\r\nAlcance: Todos, Nodos o Servicios. SoloCorteDeHoy limita Todos y Nodos al corte de hoy.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComprobanteGenerarDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComprobanteGenerarDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComprobanteGenerarDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComprobantePrevisualizarResultadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComprobantePrevisualizarResultadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComprobantePrevisualizarResultadoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Comprobante/generar": {
       "post": {
         "tags": [
           "Comprobante"
         ],
+        "summary": "Crea los comprobantes del periodo. Solo incluye servicios activos y suspendidos.\r\nAlcance: Todos, Nodos o Servicios. SoloCorteDeHoy limita Todos y Nodos al corte de hoy.\r\nFechaEmision queda en el comprobante; si no se envía, se usa la fecha actual.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2751,6 +2801,55 @@
         }
       }
     },
+    "/api/v1/Contifico/facturas/enviar-tarea": {
+      "post": {
+        "tags": [
+          "Contifico"
+        ],
+        "summary": "Encola el envío. Con el mismo filtro de preparar busca las pendientes; también acepta ids.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FacturaContificoEnviarTareaDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FacturaContificoEnviarTareaDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FacturaContificoEnviarTareaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Contifico/facturas/enviar-pendientes": {
       "post": {
         "tags": [
@@ -2822,6 +2921,158 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FacturaContificoCobroDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Contifico/facturas/cobros-tarea": {
+      "post": {
+        "tags": [
+          "Contifico"
+        ],
+        "summary": "Encola el cobro. Con el mismo filtro busca las enviadas que aún no tienen cobro; también acepta ids.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FacturaContificoEnviarTareaDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FacturaContificoEnviarTareaDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FacturaContificoEnviarTareaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Contifico/facturas/tareas": {
+      "get": {
+        "tags": [
+          "Contifico"
+        ],
+        "parameters": [
+          {
+            "name": "tipo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "estado",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "tamano",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaListadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaListadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaListadoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Contifico/facturas/tareas/{tareaId}": {
+      "get": {
+        "tags": [
+          "Contifico"
+        ],
+        "parameters": [
+          {
+            "name": "tareaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaEstadoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaEstadoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturaContificoTareaEstadoDto"
                 }
               }
             }
@@ -13577,12 +13828,28 @@
             "format": "date-time",
             "nullable": true
           },
+          "alcance": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodoIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
           "contratoDetalleIds": {
             "type": "array",
             "items": {
               "type": "integer",
               "format": "int32"
             },
+            "nullable": true
+          },
+          "soloCorteDeHoy": {
+            "type": "boolean",
             "nullable": true
           }
         },
@@ -13602,6 +13869,21 @@
           "mes": {
             "type": "integer",
             "format": "int32"
+          },
+          "alcance": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodoIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "soloCorteDeHoy": {
+            "type": "boolean"
           },
           "diaCorteAplicado": {
             "type": "integer",
@@ -13710,6 +13992,22 @@
           "contratoDetalleId": {
             "type": "integer",
             "format": "int32"
+          },
+          "nombres": {
+            "type": "string",
+            "nullable": true
+          },
+          "cedula": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodo": {
+            "type": "string",
+            "nullable": true
           },
           "motivo": {
             "type": "string",
@@ -13936,6 +14234,185 @@
             "type": "integer",
             "format": "int32",
             "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComprobantePrevisualizadoDto": {
+        "type": "object",
+        "properties": {
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contratoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombres": {
+            "type": "string",
+            "nullable": true
+          },
+          "cedula": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodo": {
+            "type": "string",
+            "nullable": true
+          },
+          "plan": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoServicio": {
+            "type": "string",
+            "nullable": true
+          },
+          "esPrincipal": {
+            "type": "boolean"
+          },
+          "descuento": {
+            "type": "number",
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "saldoPendiente": {
+            "type": "number",
+            "format": "double"
+          },
+          "fechaEmision": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaVencimiento": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "servicioSeSuspenderia": {
+            "type": "boolean"
+          },
+          "lineas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComprobantePrevisualizadoLineaDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComprobantePrevisualizadoLineaDto": {
+        "type": "object",
+        "properties": {
+          "orden": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoLinea": {
+            "type": "string",
+            "nullable": true
+          },
+          "origenId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "cantidad": {
+            "type": "number",
+            "format": "double"
+          },
+          "precio": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComprobantePrevisualizarResultadoDto": {
+        "type": "object",
+        "properties": {
+          "periodoFacturacionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "anio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "alcance": {
+            "type": "string",
+            "nullable": true
+          },
+          "nodoIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "soloCorteDeHoy": {
+            "type": "boolean"
+          },
+          "diaCorteAplicado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaEmision": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "seCrearian": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seOmitirian": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seSuspenderian": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalAGenerar": {
+            "type": "number",
+            "format": "double"
+          },
+          "comprobantes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComprobantePrevisualizadoDto"
+            },
+            "nullable": true
+          },
+          "omisiones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComprobanteOmitidoDto"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -16951,6 +17428,53 @@
         },
         "additionalProperties": false
       },
+      "FacturaContificoEnviarTareaDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "comprobanteIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "periodoFacturacionId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaEmisionDesde": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaEmisionHasta": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaPagoDesde": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fechaPagoHasta": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "FacturaContificoEnvioDto": {
         "type": "object",
         "properties": {
@@ -17137,6 +17661,125 @@
           "fechaPagoHasta": {
             "type": "string",
             "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FacturaContificoTareaDto": {
+        "type": "object",
+        "properties": {
+          "tareaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "facturas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mensaje": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FacturaContificoTareaEstadoDto": {
+        "type": "object",
+        "properties": {
+          "tareaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "progreso": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mensaje": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "resultado": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FacturaContificoTareaListadoDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacturaContificoTareaResumenDto"
+            },
+            "nullable": true
+          },
+          "totalRegistros": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "paginaActual": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "registrosPorPagina": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FacturaContificoTareaResumenDto": {
+        "type": "object",
+        "properties": {
+          "tareaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "progreso": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "facturas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mensaje": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "creadaEn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "creadaPor": {
+            "type": "string",
             "nullable": true
           }
         },
