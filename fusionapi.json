@@ -8806,7 +8806,7 @@
         "tags": [
           "PromesaPago"
         ],
-        "summary": "Otorga una promesa a partir de uno o más comprobantes del mismo servicio.",
+        "summary": "Otorga una promesa a partir de uno o más comprobantes del mismo servicio.\r\nActivarServicio = 1 reactiva el servicio en MikroTik; 0 solo registra la promesa.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -8860,7 +8860,7 @@
         "tags": [
           "PromesaPago"
         ],
-        "summary": "Modifica una promesa vigente: fecha de corte, monto, observación y comprobantes.",
+        "summary": "Modifica una promesa vigente: fecha de corte, monto, observación y comprobantes.\r\nSi ActivarServicio = 1, reactiva el servicio. Pasar de 1 a 0 no suspende.",
         "parameters": [
           {
             "name": "id",
@@ -22313,6 +22313,10 @@
               "format": "int32"
             },
             "nullable": true
+          },
+          "activarServicio": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -22339,6 +22343,10 @@
           "observacion": {
             "type": "string",
             "nullable": true
+          },
+          "activarServicio": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
