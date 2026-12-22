@@ -3937,6 +3937,105 @@
         }
       }
     },
+    "/api/v1/Contrato/servicios/{contratoDetalleId}/facturacion": {
+      "get": {
+        "tags": [
+          "Contrato"
+        ],
+        "summary": "Datos fiscales y de mora del servicio. El id de la ruta es ContratoDetalleId.\r\nSi el servicio todavía no tiene fila, se crea con los datos de la persona y la dirección de instalación.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicioFacturacionDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicioFacturacionDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicioFacturacionDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Contrato"
+        ],
+        "summary": "Actualiza los datos fiscales y de mora del servicio. El id de la ruta es ContratoDetalleId.",
+        "parameters": [
+          {
+            "name": "contratoDetalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServicioFacturacionUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServicioFacturacionUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServicioFacturacionUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicioFacturacionDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicioFacturacionDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicioFacturacionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Contrato/{id}/fisico": {
       "delete": {
         "tags": [
@@ -8569,10 +8668,127 @@
         "tags": [
           "PromesaPago"
         ],
-        "summary": "Historial de promesas de un servicio. También cierra la vigente si ya venció con saldo o si la deuda quedó en cero.",
+        "summary": "Lista promesas de pago con filtros y paginación. Cierra vigentes vencidas con saldo o ya pagadas.",
         "parameters": [
           {
-            "name": "contratoDetalleId",
+            "name": "Estado",
+            "in": "query",
+            "description": "<p><b>Valores disponibles:</b></p><ul><li><code>1</code> = Vigente</li><li><code>2</code> = Cumplida</li><li><code>3</code> = Incumplida</li></ul>",
+            "schema": {
+              "$ref": "#/components/schemas/EstadoPromesaPago"
+            }
+          },
+          {
+            "name": "ContratoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ContratoDetalleId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ImpagoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "NodoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Dni",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Texto",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "FechaCorteDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaCorteHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaRegistroDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaRegistroHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "SoloVigentes",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Filtro",
+            "in": "query",
+            "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Todos</li><li><code>1</code> = Activos</li><li><code>2</code> = Inactivos</li></ul>",
+            "schema": {
+              "$ref": "#/components/schemas/FiltroEstado"
+            }
+          },
+          {
+            "name": "EmpresaId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "RegistrosPorPagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "NumeroPagina",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -8610,6 +8826,93 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/PromesaPago/{id}": {
+      "get": {
+        "tags": [
+          "PromesaPago"
+        ],
+        "summary": "Consulta una promesa de pago por id, con sus comprobantes.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "PromesaPago"
+        ],
+        "summary": "Modifica una promesa vigente: fecha de corte, monto, observación y comprobantes.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromesaPagoActualizarDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromesaPagoActualizarDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromesaPagoActualizarDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "PromesaPago"
+        ],
+        "summary": "Anula una promesa vigente, restaura el corte del servicio y libera el compromiso del impago.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -17077,6 +17380,16 @@
         "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Prospecto</li><li><code>1</code> = Cliente</li><li><code>2</code> = Empleado</li><li><code>3</code> = Externo</li><li><code>4</code> = Retirado</li><li><code>5</code> = Eliminado</li></ul>",
         "format": "int32"
       },
+      "EstadoPromesaPago": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "description": "<p><b>Valores disponibles:</b></p><ul><li><code>1</code> = Vigente</li><li><code>2</code> = Cumplida</li><li><code>3</code> = Incumplida</li></ul>",
+        "format": "int32"
+      },
       "EstadoProspecto": {
         "enum": [
           0,
@@ -21978,6 +22291,32 @@
         },
         "additionalProperties": false
       },
+      "PromesaPagoActualizarDto": {
+        "type": "object",
+        "properties": {
+          "fechaCorte": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "montoComprometido": {
+            "type": "number",
+            "format": "double"
+          },
+          "observacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "comprobanteIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "PromesaPagoCrearDto": {
         "type": "object",
         "properties": {
@@ -23238,6 +23577,122 @@
           "mascaraSubRed": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServicioFacturacionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contratoDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "razonSocial": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoPostal": {
+            "type": "string",
+            "nullable": true
+          },
+          "direccionFacturacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFacturacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "representanteLegal": {
+            "type": "string",
+            "nullable": true
+          },
+          "identificacionFacturacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "retenciones": {
+            "type": "number",
+            "format": "double"
+          },
+          "retencionesIva": {
+            "type": "number",
+            "format": "double"
+          },
+          "esExtranjero": {
+            "type": "boolean"
+          },
+          "aplicarMora": {
+            "type": "boolean"
+          },
+          "aplicarReconexion": {
+            "type": "boolean"
+          },
+          "tipoRecargoMora": {
+            "$ref": "#/components/schemas/TipoRecargoMora"
+          },
+          "recargoMora": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServicioFacturacionUpdateDto": {
+        "type": "object",
+        "properties": {
+          "razonSocial": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoPostal": {
+            "type": "string",
+            "nullable": true
+          },
+          "direccionFacturacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFacturacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "representanteLegal": {
+            "type": "string",
+            "nullable": true
+          },
+          "identificacionFacturacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "retenciones": {
+            "type": "number",
+            "format": "double"
+          },
+          "retencionesIva": {
+            "type": "number",
+            "format": "double"
+          },
+          "esExtranjero": {
+            "type": "boolean"
+          },
+          "aplicarMora": {
+            "type": "boolean"
+          },
+          "aplicarReconexion": {
+            "type": "boolean"
+          },
+          "tipoRecargoMora": {
+            "$ref": "#/components/schemas/TipoRecargoMora"
+          },
+          "recargoMora": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -24544,6 +24999,15 @@
         ],
         "type": "string",
         "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Ninguno</li><li><code>1</code> = Equipo</li><li><code>2</code> = Olt</li><li><code>3</code> = SwitchL2</li><li><code>4</code> = SwitchL3</li><li><code>5</code> = Antena</li><li><code>6</code> = CajaMadre</li><li><code>7</code> = Nap</li></ul>"
+      },
+      "TipoRecargoMora": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "description": "<p><b>Valores disponibles:</b></p><ul><li><code>0</code> = Porcentaje</li><li><code>1</code> = ValorFijo</li></ul>",
+        "format": "int32"
       },
       "TipoReferencia": {
         "enum": [
