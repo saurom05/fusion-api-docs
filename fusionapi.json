@@ -5339,6 +5339,7 @@
         "tags": [
           "Impago"
         ],
+        "summary": "Crea un impago para un servicio. ContratoId es opcional: si no se envía, se toma del contratoDetalleId.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -19603,7 +19604,8 @@
         "properties": {
           "contratoId": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "nullable": true
           },
           "contratoDetalleId": {
             "type": "integer",
