@@ -25,16 +25,6 @@ Listo en backend:
 - Login, cambio de empresa y `GET /Permisos/mios` devuelven el menú de la empresa de sesión.
 - Tareas Wisphub y respaldo Teccial usan la empresa de la sesión.
 
-Pendiente a propósito:
-
-- Punto 3: `[RequierePermiso]` en los controladores de negocio.
-
-Fuera de este alcance:
-
-- Mikrotik (`NetworkDevice`) sigue usando `Empresa = "Unittel"`.
-
-Antes de probar menús con usuarios que no son SuperAdmin, hay que asignar la plantilla del rol en cada empresa. SuperAdmin tiene `accesoTotal: true` y ve todo.
-
 ---
 
 ## 2. Contrato común
@@ -708,5 +698,3 @@ El menú de esas pantallas nuevas ya está en el catálogo:
 7. Permisos de rol y de usuario, por empresa de sesión.
 8. Tareas Wisphub y respaldo Teccial.
 9. Botones por `agregar` / `editar` / `eliminar`.
-
-Cuando eso esté, el sistema puede operar multiempresa. El candado de API del punto 3 se agrega después, sin cambiar este contrato de login, sesión y menú.
