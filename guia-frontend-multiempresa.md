@@ -2,7 +2,7 @@
 
 Documento para el desarrollador de frontend. Describe cómo funciona cada endpoint nuevo o cambiado, qué debe guardar la sesión y cómo deben comportarse las pantallas.
 
-El backend ya expone todo lo necesario para login multiempresa, empresas, usuarios, permisos por rol, permisos por usuario y permisos distintos por empresa. El punto 3 (bloquear la API con los códigos del catálogo) queda para más adelante. Mientras tanto el menú y los botones se controlan en frontend con `permisos` y `rutas`. La API de negocio sigue pidiendo solo sesión autenticada con empresa.
+El backend ya expone todo lo necesario para login multiempresa, empresas, usuarios, permisos por rol, permisos por usuario y permisos distintos por empresa. Mientras tanto el menú y los botones se controlan en frontend con `permisos` y `rutas`. La API de negocio sigue pidiendo solo sesión autenticada con empresa.
 
 Base local: `http://localhost:8000`  
 Prefijo: `/api/v1`  
